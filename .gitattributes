@@ -1,0 +1,10 @@
+* text=auto eol=lf
+*.png binary
+*.webp binary
+/.gitattributes export-ignore
+/.github export-ignore
+/.gitignore export-ignore
+/docs export-ignore
+/CONTRIBUTING.md export-ignore
+/CITATION.cff export-ignore
+/scripts export-ignore

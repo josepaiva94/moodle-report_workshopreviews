@@ -1,0 +1,31 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<section id="wr-compare">
+    <h3>{{title}}</h3>
+    <nav class="wr-paperlinks" aria-label="{{#str}}papers, report_workshopreviews{{/str}}">
+        {{#papers}}<a href="{{url}}" {{#active}}aria-current="true"{{/active}}>{{label}}</a>{{/papers}}
+    </nav>
+    {{#moderation}}{{> report_workshopreviews/moderation }}{{/moderation}}
+    <h4>{{#str}}modsource, report_workshopreviews{{/str}}</h4>
+    <p>{{#str}}comparehelp, report_workshopreviews{{/str}}</p>
+    <div class="wr-scroll" role="region" aria-label="{{#str}}compare, report_workshopreviews{{/str}}" tabindex="0">
+        <table class="wr-grid wr-compare">
+            <thead><tr>
+                <th scope="col">{{#str}}criterion, report_workshopreviews{{/str}}</th>
+                {{#headers}}<th scope="col">{{name}}
+                    {{#explain}}<small><a href="{{explain}}">{{#str}}simexplain, report_workshopreviews{{/str}}</a></small>{{/explain}}
+                </th>{{/headers}}
+                <th scope="col">{{#str}}peermean, report_workshopreviews{{/str}}</th>
+            </tr></thead>
+            <tbody>
+            {{#rows}}
+                <tr {{#highlight}}class="wr-difference"{{/highlight}}>
+                    <th scope="row">{{name}}{{#highlight}}<small>{{#str}}spread, report_workshopreviews{{/str}}</small>{{/highlight}}</th>
+                    {{#cells}}<td><strong>{{score}}</strong><div class="wr-text">{{comment}}</div></td>{{/cells}}
+                    <td><strong>{{mean}}</strong></td>
+                </tr>
+            {{/rows}}
+            </tbody>
+        </table>
+    </div>
+</section>

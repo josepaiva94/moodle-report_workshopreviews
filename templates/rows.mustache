@@ -1,0 +1,16 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<div class="wr-scroll wr-reviewlist" role="region" aria-label="{{#str}}results, report_workshopreviews{{/str}}" tabindex="0">
+    <table class="wr-grid">
+        <thead><tr>{{#headers}}<th scope="col">{{.}}</th>{{/headers}}</tr></thead>
+        <tbody>
+        {{#rows}}
+        <tr {{#signals}}class="wr-marked" data-signals="{{signals}}" title="{{signals}}" aria-label="{{#str}}signalhint, report_workshopreviews{{/str}} · {{signals}}"{{/signals}}>
+            {{#cells}}
+            <td data-field="{{label}}" {{#signal}}data-signal="{{signal}}"{{/signal}}>{{#link}}<a href="{{link}}" title="{{#str}}paperlink, report_workshopreviews{{/str}}">{{value}}</a>{{/link}}{{^link}}{{value}}{{/link}}</td>
+            {{/cells}}
+        </tr>
+        {{/rows}}
+        </tbody>
+    </table>
+</div>

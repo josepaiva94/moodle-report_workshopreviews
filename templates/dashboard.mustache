@@ -1,0 +1,129 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<div class="wr">
+    <header class="wr-title">
+        <h2>{{#str}}pluginname, report_workshopreviews{{/str}}</h2>
+        {{#export}}
+        <details class="wr-export">
+            <summary class="wr-primary">{{#pix}}t/download, core{{/pix}} {{#str}}export, report_workshopreviews{{/str}}</summary>
+            <form method="get" action="{{action}}">
+                <div class="wr-quick">
+                    {{#csv}}<a href="{{csv}}">CSV</a>{{/csv}}
+                    {{#excel}}<a href="{{excel}}">Excel</a>{{/excel}}
+                </div>
+                {{#params}}<input type="hidden" name="{{name}}" value="{{value}}">{{/params}}
+                <label>{{#str}}format, report_workshopreviews{{/str}}<select name="download">{{#formats}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/formats}}</select></label>
+                <label class="wr-layout">{{#str}}layout, report_workshopreviews{{/str}}<select name="layout">{{#layouts}}<option value="{{value}}">{{text}}</option>{{/layouts}}</select></label>
+                <label class="wr-one">{{#str}}submission, report_workshopreviews{{/str}}<select name="sid">{{#papers}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/papers}}</select></label>
+                <small>{{#str}}exporthelp, report_workshopreviews{{/str}}</small>
+                <label class="wr-check"><input type="checkbox" name="masked" value="1">{{#str}}masked, report_workshopreviews{{/str}}</label>
+                <small>{{#str}}maskhint, report_workshopreviews{{/str}}</small>
+                <button class="wr-primary" type="submit">{{#str}}download, report_workshopreviews{{/str}}</button>
+            </form>
+        </details>
+        {{/export}}
+    </header>
+    <nav aria-label="{{#str}}pluginname, report_workshopreviews{{/str}}" class="wr-tabs">
+        {{#tabs}}<a href="{{link}}" {{#active}}aria-current="page"{{/active}}>{{label}}</a>{{/tabs}}
+    </nav>
+    {{#setup}}
+    <section class="wr-setup" aria-labelledby="wr-setup-title">
+        <h3 id="wr-setup-title">{{#str}}setup, report_workshopreviews{{/str}}</h3>
+        <p>{{#str}}setupintro, report_workshopreviews{{/str}}</p>
+        <div class="wr-columns">
+            <section class="wr-block">
+                <h4>{{#str}}instructions, report_workshopreviews{{/str}}</h4>
+                <dl>
+                    {{#instructions}}<dt>{{label}}</dt><dd>{{text}}</dd>{{/instructions}}
+                </dl>
+                {{#settingslink}}<a href="{{settingslink}}">{{#str}}settingslink, report_workshopreviews{{/str}}</a>{{/settingslink}}
+            </section>
+            <section class="wr-block">
+                <h4>{{#str}}formheading, report_workshopreviews{{/str}}</h4>
+                <p>{{strategy}}</p>
+                {{#hasgrid}}<ol>{{#grid}}<li>{{.}}</li>{{/grid}}</ol>{{/hasgrid}}
+                {{^hasgrid}}<p>{{#str}}nogrid, report_workshopreviews{{/str}}</p>{{/hasgrid}}
+                <div class="wr-actions">
+                    {{#editgrid}}<a href="{{editgrid}}" class="wr-primary">{{#str}}editgrid, report_workshopreviews{{/str}}</a>{{/editgrid}}
+                    {{#trygrid}}<a href="{{trygrid}}" class="wr-secondary">{{#str}}trygrid, report_workshopreviews{{/str}}</a>{{/trygrid}}
+                </div>
+                {{#library}}<a href="{{library}}">{{#str}}formlibrary, report_workshopreviews{{/str}}</a>{{/library}}
+            </section>
+        </div>
+        <div class="wr-line">
+            <small>{{#str}}aftersetup, report_workshopreviews{{/str}}</small>
+            {{#nextphase}}<a href="{{nextphase}}">{{#str}}nextphase, report_workshopreviews{{/str}}</a>{{/nextphase}}
+        </div>
+    </section>
+    {{/setup}}
+    {{^directfilters}}
+    {{#showform}}
+    {{#overview}}<div class="wr-filters wr-scope">{{/overview}}
+    {{^overview}}
+    <form class="wr-filters wr-scope" method="get" action="{{action}}">
+        <input type="hidden" name="id" value="{{id}}">
+        <input type="hidden" name="tab" value="{{tab}}">
+        {{/overview}}
+        {{#groupselect}}
+        <label>{{#str}}group{{/str}}
+            <select id="filtergroup" name="group" {{#overview}}form="wr-filter-form"{{/overview}}>{{#groups}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/groups}}</select>
+        </label>
+        {{/groupselect}}
+        {{#showtarget}}<label class="wr-target">{{#str}}target, report_workshopreviews{{/str}}<input type="number" min="1" max="30" name="target" value="{{target}}" {{#overview}}form="wr-filter-form"{{/overview}}></label>{{/showtarget}}
+        <button type="submit" class="wr-secondary" {{#overview}}form="wr-filter-form"{{/overview}}>{{#str}}refresh, report_workshopreviews{{/str}}</button>
+    {{#overview}}</div>{{/overview}}
+    {{^overview}}</form>{{/overview}}
+    {{/showform}}
+    {{/directfilters}}
+    {{#overview}}
+    <section class="wr-summary" id="wr-summary" data-progress="{{poll}}" aria-labelledby="wr-progress">
+        <div class="wr-progress">
+            <div class="wr-line"><h3 id="wr-progress">{{#str}}progress, report_workshopreviews{{/str}}</h3><span>{{complete}}</span></div>
+            <progress aria-label="{{#str}}progress, report_workshopreviews{{/str}}" value="{{percent}}" max="100">{{percent}}%</progress>
+            <div class="wr-metrics">
+                {{#metrics}}
+                <a href="{{link}}" data-metric="{{key}}" {{#selected}}aria-current="true"{{/selected}} {{#attention}}class="wr-attention"{{/attention}}>
+                    <span>{{label}}</span><strong>{{value}}</strong>
+                </a>
+                {{/metrics}}
+            </div>
+        </div>
+        <div role="status" class="wr-feedback" hidden><a href="{{refresh}}">{{#str}}changed, report_workshopreviews{{/str}}</a></div>
+        {{{details}}}
+        {{#managepending}}<a class="wr-secondary" href="{{managepending}}">{{#str}}takeaction, report_workshopreviews{{/str}}</a>{{/managepending}}
+        <div class="wr-line wr-status">
+            <small>{{#str}}filtered, report_workshopreviews{{/str}}</small>
+            {{#nextphase}}<a href="{{nextphase}}">{{#str}}nextphase, report_workshopreviews{{/str}}</a>{{/nextphase}}
+        </div>
+    </section>
+    {{/overview}}
+    {{#filters}}
+    <form id="wr-filter-form" class="wr-filters" method="get" action="{{action}}">
+        <input type="hidden" name="id" value="{{id}}">
+        <input type="hidden" name="tab" value="{{tab}}">
+        {{#directfilters}}
+        <input type="hidden" name="target" value="{{target}}">
+        {{#groupselect}}
+        <label>{{#str}}group{{/str}}
+            <select id="filtergroup" name="group">{{#groups}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/groups}}</select>
+        </label>
+        {{/groupselect}}
+        {{/directfilters}}
+        <label>{{#str}}criterion, report_workshopreviews{{/str}}
+            <select id="filtercriterion" name="criterion">{{#criteria}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/criteria}}</select>
+        </label>
+        <label>{{#str}}signal, report_workshopreviews{{/str}}
+            <select name="signal">{{#signals}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/signals}}</select>
+        </label>
+        <label class="wr-search">{{#str}}search, report_workshopreviews{{/str}}<input name="q" type="search" value="{{query}}" placeholder="{{#str}}placeholder, report_workshopreviews{{/str}}"></label>
+        <button type="submit" class="wr-primary">{{#str}}applyfilters, report_workshopreviews{{/str}}</button>
+        {{#activefilters}}<a href="{{reset}}" class="wr-clear">{{#str}}reset, report_workshopreviews{{/str}}</a>{{/activefilters}}
+    </form>
+    <details class="wr-note">
+        <summary>{{#str}}rules, report_workshopreviews{{/str}}</summary>
+        <p>{{#str}}ruleshelp, report_workshopreviews{{/str}}</p>
+        <p>{{#str}}targethint, report_workshopreviews{{/str}}</p>
+        <p>{{#str}}gradehelp, report_workshopreviews{{/str}}</p>
+    </details>
+    {{/filters}}
+</div>

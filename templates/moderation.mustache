@@ -1,0 +1,133 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<section class="wr-moderation" id="wr-moderation" aria-labelledby="wr-mod-title">
+    {{^editurl}}
+        <div class="wr-line">
+            <h4 id="wr-mod-title">{{#str}}moderation, report_workshopreviews{{/str}}</h4>
+            {{#showlist}}<span class="wr-result">{{#str}}modpaper, report_workshopreviews{{/str}} <strong>{{current}}</strong> / {{maximum}}</span>{{/showlist}}
+        </div>
+    {{/editurl}}
+    {{#notice}}<p>{{notice}} {{#native}}<a href="{{native}}">{{#str}}modnative, report_workshopreviews{{/str}}</a>{{/native}}</p>{{/notice}}
+    {{#showlist}}
+        <p>{{#str}}modhelp, report_workshopreviews{{/str}}</p>
+        <div class="wr-mod-list">
+            <div class="wr-mod-row wr-mod-head" aria-hidden="true">
+                <span>{{#str}}reviewer, report_workshopreviews{{/str}}</span>
+                <span>{{#str}}modoriginal, report_workshopreviews{{/str}}</span>
+                <span>{{#str}}modcurrent, report_workshopreviews{{/str}}</span>
+            </div>
+            {{#entries}}
+                <div class="wr-mod-row {{#changed}}wr-adjusted{{/changed}}">
+                    <div class="wr-mod-person"><strong>{{name}}</strong> <small>{{weight}}{{#zero}} · {{#str}}modzero, report_workshopreviews{{/str}}{{/zero}}</small></div>
+                    <div><span class="wr-mod-key">{{#str}}modoriginal, report_workshopreviews{{/str}}</span>{{original}}</div>
+                    <div><span class="wr-mod-key">{{#str}}modcurrent, report_workshopreviews{{/str}}</span><strong>{{current}}</strong></div>
+                    {{#url}}<a href="{{url}}" class="wr-mod-link">{{action}}<span class="visually-hidden"> · {{name}}</span></a>{{/url}}
+                </div>
+            {{/entries}}
+            {{#count}}
+                <div class="wr-mod-row wr-mod-final">
+                    <div class="wr-mod-person">{{#str}}modpaper, report_workshopreviews{{/str}} <small>{{count}}</small></div>
+                    <div><span class="wr-mod-key">{{#str}}modoriginal, report_workshopreviews{{/str}}</span>{{original}}</div>
+                    <div><span class="wr-mod-key">{{#str}}modcurrent, report_workshopreviews{{/str}}</span><strong>{{current}}</strong></div>
+                </div>
+            {{/count}}
+        </div>
+    {{/showlist}}
+    {{#editurl}}
+        <form action="{{editurl}}" method="post" class="wr-mod-form">
+            <input type="hidden" name="sesskey" value="{{sesskey}}">
+            <div class="wr-line">
+                <h4 id="wr-mod-title">{{reviewtitle}}</h4>
+                <span class="wr-result">{{#str}}modoriginal, report_workshopreviews{{/str}} <strong>{{revieworiginal}}</strong> / {{maximum}}</span>
+            </div>
+            {{#editing}}
+                <input type="hidden" name="snapshot" value="{{snapshot}}">
+                <p>{{#str}}modreviewhint, report_workshopreviews{{/str}}</p>
+                {{#error}}<p role="alert" class="wr-mod-error">{{error}}</p>{{/error}}
+                <fieldset>
+                    <legend>{{#str}}modchoice, report_workshopreviews{{/str}}</legend>
+                    <div class="wr-mode">
+                        {{#canedit}}
+                            {{#hasfields}}<label><input type="radio" name="mode" value="criteria" {{#bycriteria}}checked{{/bycriteria}}> {{#str}}modcriteria, report_workshopreviews{{/str}}</label>{{/hasfields}}
+                            <label><input type="radio" name="mode" value="total" {{#bytotal}}checked{{/bytotal}}> {{#str}}modtotal, report_workshopreviews{{/str}}</label>
+                        {{/canedit}}
+                        {{#canrestore}}<label><input type="radio" name="mode" value="restore" {{#restoring}}checked{{/restoring}}> {{#str}}modrestore, report_workshopreviews{{/str}}</label>{{/canrestore}}
+                    </div>
+                    {{#canedit}}
+                        {{#hasfields}}
+                            <div class="wr-by-criteria">
+                                <p>{{#str}}modcriterionhint, report_workshopreviews{{/str}}</p>
+                                {{#fields}}
+                                    <div class="wr-mod-field">
+                                        <div>
+                                            <label for="wr-mod-field-{{id}}">{{name}}</label>
+                                            <small id="wr-mod-original-{{id}}">{{#str}}modoriginal, report_workshopreviews{{/str}} · {{original}}</small>
+                                            {{#comment}}<div class="wr-mod-comment">{{comment}}</div>{{/comment}}
+                                        </div>
+                                        <select id="wr-mod-field-{{id}}" name="scores[{{id}}]" aria-describedby="wr-mod-original-{{id}}">
+                                            {{#choices}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/choices}}
+                                        </select>
+                                    </div>
+                                {{/fields}}
+                            </div>
+                        {{/hasfields}}
+                        <label class="wr-by-total">{{totalhint}}<input type="text" inputmode="decimal" name="total" value="{{total}}" maxlength="16"></label>
+                    {{/canedit}}
+                    {{#canrestore}}<p class="wr-by-restore">{{#str}}modrestorehelp, report_workshopreviews{{/str}}</p>{{/canrestore}}
+                </fieldset>
+                <label for="wr-mod-reason">{{#str}}modreason, report_workshopreviews{{/str}}</label>
+                <textarea id="wr-mod-reason" name="reason" rows="3" maxlength="2000" required aria-describedby="wr-mod-private">{{reason}}</textarea>
+                <small id="wr-mod-private">{{#str}}modprivate, report_workshopreviews{{/str}}</small>
+                <div class="wr-actions">
+                    <button class="wr-primary" name="action" value="preview">{{#str}}modpreview, report_workshopreviews{{/str}}</button>
+                    <a class="wr-clear" href="{{back}}">{{#str}}cancel, core{{/str}}</a>
+                </div>
+            {{/editing}}
+            {{#preview}}
+                <input type="hidden" name="token" value="{{token}}">
+                <h3>{{#str}}modimpact, report_workshopreviews{{/str}}</h3>
+                <div class="wr-mod-list">
+                    <div class="wr-mod-row wr-mod-head" aria-hidden="true">
+                        <span></span><span>{{#str}}modcurrent, report_workshopreviews{{/str}}</span><span>{{#str}}modproposed, report_workshopreviews{{/str}}</span>
+                    </div>
+                    <div class="wr-mod-row">
+                        <div class="wr-mod-person">{{#str}}modreview, report_workshopreviews{{/str}}</div>
+                        <div><span class="wr-mod-key">{{#str}}modcurrent, report_workshopreviews{{/str}}</span>{{reviewgrade}}</div>
+                        <div><span class="wr-mod-key">{{#str}}modproposed, report_workshopreviews{{/str}}</span><strong>{{proposed}}</strong></div>
+                    </div>
+                    <div class="wr-mod-row wr-mod-final">
+                        <div class="wr-mod-person">{{#str}}modpaper, report_workshopreviews{{/str}}</div>
+                        <div><span class="wr-mod-key">{{#str}}modcurrent, report_workshopreviews{{/str}}</span>{{current}}</div>
+                        <div><span class="wr-mod-key">{{#str}}modproposed, report_workshopreviews{{/str}}</span><strong>{{final}}</strong></div>
+                    </div>
+                </div>
+                <p>{{#str}}modpending, report_workshopreviews{{/str}}</p>
+                <strong>{{method}}</strong>
+                {{#changes}}<div>{{label}} · {{summary}}</div>{{/changes}}
+                <div class="wr-text">{{reason}}</div>
+                <div class="wr-actions">
+                    <button class="wr-primary" name="action" value="confirm">{{#str}}modconfirm, report_workshopreviews{{/str}}</button>
+                    <button class="wr-secondary" name="action" value="edit">{{#str}}modback, report_workshopreviews{{/str}}</button>
+                    <a class="wr-clear" href="{{back}}">{{#str}}cancel, core{{/str}}</a>
+                </div>
+            {{/preview}}
+        </form>
+    {{/editurl}}
+    {{#historylabel}}
+        <details class="wr-mod-history">
+            <summary>{{historylabel}}</summary>
+            <ol>
+                {{#history}}
+                    <li>
+                        <strong>{{action}}{{#reviewer}} · {{reviewer}}{{/reviewer}}</strong>
+                        <small>{{teacher}} · {{date}}</small>
+                        {{#changes}}<div>{{label}} · {{summary}}</div>{{/changes}}
+                        {{#review}}<div>{{#str}}modreview, report_workshopreviews{{/str}} · {{review}} / {{maximum}}</div>{{/review}}
+                        <div>{{#str}}modpaper, report_workshopreviews{{/str}} · {{paper}} / {{maximum}}</div>
+                        {{#reason}}<div class="wr-text">{{reason}}</div>{{/reason}}
+                    </li>
+                {{/history}}
+            </ol>
+        </details>
+    {{/historylabel}}
+</section>

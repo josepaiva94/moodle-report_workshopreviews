@@ -1,0 +1,86 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<section class="wr-sim-detail" id="wr-level-{{factor}}" aria-labelledby="wr-sim-h-{{factor}}" {{^selected}}hidden{{/selected}}>
+    <h3 id="wr-sim-h-{{factor}}">{{#str}}simbreakdown, report_workshopreviews{{/str}} · {{label}}</h3>
+    {{#hasauto}}
+        <p>{{#str}}simreference, report_workshopreviews{{/str}} <strong>{{nearest}}</strong>. {{#tied}}{{#str}}simties, report_workshopreviews{{/str}} {{references}}. {{/tied}}{{#str}}simwhy, report_workshopreviews{{/str}}</p>
+        <table class="wr-sim-table wr-sim-criteria">
+            <caption class="visually-hidden">{{#str}}simbreakdown, report_workshopreviews{{/str}} · {{label}}</caption>
+            <thead><tr>
+                <th scope="col">{{#str}}criterion, report_workshopreviews{{/str}}</th>
+                <th scope="col">{{name}}</th>
+                <th scope="col">{{nearest}}<small>{{#str}}simref, report_workshopreviews{{/str}}</small></th>
+                <th scope="col">{{#str}}simloss, report_workshopreviews{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#criteria}}
+                <tr>
+                    <th scope="row">{{title}}<small>{{weightlabel}}</small></th>
+                    <td>{{score}}</td>
+                    <td>{{ref}}</td>
+                    <td><strong>{{#above}}&gt; {{max}}{{/above}}{{^above}}{{loss}}{{/above}}</strong></td>
+                </tr>
+                {{/criteria}}
+            </tbody>
+        </table>
+        <div class="wr-sim-equation">
+            <span>{{#str}}simautograde, report_workshopreviews{{/str}}</span>
+            <strong>{{max}} − {{total}} = {{auto}}</strong>
+        </div>
+        {{#limited}}<p class="wr-sim-notice">{{#str}}simfloor, report_workshopreviews{{/str}}</p>{{/limited}}
+        <details>
+            <summary>{{#str}}simmath, report_workshopreviews{{/str}}</summary>
+            <p>{{#str}}siminterpret, report_workshopreviews{{/str}}</p>
+            <p>{{#str}}simformula, report_workshopreviews{{/str}}</p>
+            <ul>
+                {{#criteria}}
+                <li><b>{{title}}</b> · {{gap}}³ ÷ ({{factor}} × {{variance}}) × {{weight}} / {{weightsum}} × {{max}} / 100 ≈ {{loss}}</li>
+                {{/criteria}}
+            </ul>
+            {{#limited}}<p>{{#str}}simraw, report_workshopreviews{{/str}} <b>{{rawtotal}}</b></p>{{/limited}}
+            <p>{{#str}}simround, report_workshopreviews{{/str}}</p>
+        </details>
+    {{/hasauto}}
+    {{^hasauto}}<p class="wr-sim-notice">{{#str}}simnoref, report_workshopreviews{{/str}}</p>{{/hasauto}}
+    {{^partial}}
+    <h3>{{#str}}simmean, report_workshopreviews{{/str}}</h3>
+    <p>{{#str}}simmeanhelp, report_workshopreviews{{/str}}</p>
+    <ul class="wr-sim-parts">
+        {{#parts}}
+        <li>
+            {{#link}}<a href="{{link}}">{{title}}</a>{{/link}}{{^link}}<span>{{title}}</span>{{/link}}
+            <span>{{#manual}}{{#str}}simfixed, report_workshopreviews{{/str}} · {{/manual}}<strong>{{value}}</strong></span>
+        </li>
+        {{/parts}}
+    </ul>
+    {{#hasmean}}
+    <div class="wr-sim-equation">
+        <span>{{#str}}simfinal, report_workshopreviews{{/str}}</span>
+        <strong>{{sum}} ÷ {{counted}} = {{mean}}</strong>
+    </div>
+    {{/hasmean}}
+    {{#fixed}}<p class="wr-sim-notice">{{#str}}simwithout, report_workshopreviews{{/str}} <b>{{unfixed}}</b> · {{#str}}simwith, report_workshopreviews{{/str}} <b>{{mean}}</b></p>{{/fixed}}
+    {{/partial}}
+    <details class="wr-sim-peers">
+        <summary>{{#str}}simpeers, report_workshopreviews{{/str}}</summary>
+        <p>{{#str}}simpeerhelp, report_workshopreviews{{/str}}</p>
+        <table class="wr-sim-table">
+            <caption class="visually-hidden">{{#str}}simpeers, report_workshopreviews{{/str}} · {{label}}</caption>
+            <thead><tr>
+                <th scope="col">{{#str}}reviewer, report_workshopreviews{{/str}}</th>
+                <th scope="col">{{#str}}simauto, report_workshopreviews{{/str}}</th>
+                <th scope="col">{{#str}}simbefore, report_workshopreviews{{/str}}</th>
+                <th scope="col">{{#str}}simafter, report_workshopreviews{{/str}}</th>
+            </tr></thead>
+            <tbody>
+                {{#peers}}
+                <tr>
+                    <th scope="row">{{reviewer}}{{#reference}}<small>{{#str}}simref, report_workshopreviews{{/str}}</small>{{/reference}}</th>
+                    <td>{{automatic}}</td><td>{{before}}</td>
+                    <td>{{after}}{{#manual}}<small>{{#str}}simfixed, report_workshopreviews{{/str}}</small>{{/manual}}</td>
+                </tr>
+                {{/peers}}
+            </tbody>
+        </table>
+    </details>
+</section>

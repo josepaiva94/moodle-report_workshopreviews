@@ -1,0 +1,71 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+{{#preview}}
+<h3>{{#str}}proposal, report_workshopreviews{{/str}}</h3>
+{{#unmatched}}<p class="alert alert-warning">{{#str}}unmatched, report_workshopreviews{{/str}}</p>{{/unmatched}}
+<form method="post" action="{{url}}">
+    <input type="hidden" name="sesskey" value="{{sesskey}}">
+    <input type="hidden" name="token" value="{{token}}">
+    {{#haschanges}}
+    <div class="wr-scroll">
+        <table class="wr-grid">
+            <thead><tr><th>{{#str}}submission, report_workshopreviews{{/str}}</th><th>{{#str}}reviewer, report_workshopreviews{{/str}}</th><th>{{#str}}proposed, report_workshopreviews{{/str}}</th></tr></thead>
+            <tbody>
+            {{#slots}}
+            <tr>
+                <td>{{title}}</td><td>{{previous}}</td>
+                <td>
+                    <select aria-label="{{#str}}proposed, report_workshopreviews{{/str}} · {{title}} · {{previous}}" name="choice[{{key}}]">
+                        {{#options}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/options}}
+                    </select>
+                    {{#blocked}}<small>{{#str}}noneeligible, report_workshopreviews{{/str}}</small>{{/blocked}}
+                </td>
+            </tr>
+            {{/slots}}
+            </tbody>
+        </table>
+    </div>
+    <button class="wr-primary" name="action" value="apply">{{#str}}apply, report_workshopreviews{{/str}}</button>
+    {{/haschanges}}
+    {{^haschanges}}<p>{{#str}}nochanges, report_workshopreviews{{/str}}</p>{{/haschanges}}
+    <a class="wr-clear" href="{{url}}">{{#str}}back{{/str}}</a>
+</form>
+{{/preview}}
+{{^preview}}
+<div class="wr-columns">
+    <form method="post" class="wr-block" action="{{url}}">
+        <h3>{{#str}}plan, report_workshopreviews{{/str}}</h3>
+        <p>{{#str}}planhelp, report_workshopreviews{{/str}}</p>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        {{#haspending}}
+        <fieldset>
+            <legend>{{#str}}transfer, report_workshopreviews{{/str}}</legend>
+            {{#pending}}
+            <label class="wr-check"><input type="checkbox" name="transfer[]" value="{{aid}}" {{#checked}}checked{{/checked}}>{{name}} · {{title}}</label>
+            {{/pending}}
+        </fieldset>
+        {{/haspending}}
+        <label class="wr-check"><input type="checkbox" name="mutual" value="1" {{#mutual}}checked{{/mutual}}>{{#str}}mutual, report_workshopreviews{{/str}}</label>
+        <fieldset>
+            <legend>{{#str}}exclude, report_workshopreviews{{/str}}</legend>
+            {{#excluded}}<label class="wr-check"><input type="checkbox" name="pairs[]" value="{{key}}" checked>{{text}}</label>{{/excluded}}
+            <div class="wr-pair">
+                <select name="personone" aria-label="{{#str}}student, report_workshopreviews{{/str}} 1"><option value="0">{{#str}}student, report_workshopreviews{{/str}} 1</option>{{#members}}<option value="{{value}}">{{text}}</option>{{/members}}</select>
+                <select name="persontwo" aria-label="{{#str}}student, report_workshopreviews{{/str}} 2"><option value="0">{{#str}}student, report_workshopreviews{{/str}} 2</option>{{#members}}<option value="{{value}}">{{text}}</option>{{/members}}</select>
+            </div>
+            <button type="submit" class="btn btn-link" name="action" value="addpair">{{#str}}addpair, report_workshopreviews{{/str}}</button>
+        </fieldset>
+        <button class="wr-primary" type="submit" name="action" value="preview">{{#str}}preview, report_workshopreviews{{/str}}</button>
+    </form>
+    {{#remind}}
+    <form method="post" class="wr-block" action="{{url}}">
+        <h3>{{#str}}reminders, report_workshopreviews{{/str}}</h3>
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="token" value="{{remindtoken}}">
+        {{#recipients}}<label class="wr-check"><input type="checkbox" name="recipients[]" value="{{id}}">{{name}}</label>{{/recipients}}
+        <label>{{#str}}message, report_workshopreviews{{/str}}<textarea rows="4" name="message" required>{{#str}}remindertext, report_workshopreviews{{/str}}</textarea></label>
+        <button type="submit" class="wr-secondary" name="action" value="remind">{{#str}}send, report_workshopreviews{{/str}}</button>
+    </form>
+    {{/remind}}
+</div>
+{{/preview}}

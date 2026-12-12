@@ -1,0 +1,108 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<section id="wr-simulator" aria-labelledby="wr-sim-title">
+    <div class="wr-line">
+        <h3 id="wr-sim-title">{{#str}}simtitle, report_workshopreviews{{/str}}</h3>
+        <span class="wr-sim-safe">{{#str}}simsafe, report_workshopreviews{{/str}}</span>
+    </div>
+    {{#action}}
+    <form class="wr-filters" method="get" action="{{action}}#wr-simulator">
+        <input type="hidden" name="id" value="{{id}}">
+        <input type="hidden" name="tab" value="simulator">
+        <input type="hidden" name="group" value="{{group}}">
+        <label>{{#str}}simreview, report_workshopreviews{{/str}}
+            <select name="review">
+                {{#choices}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/choices}}
+            </select>
+        </label>
+        <button type="submit" class="wr-secondary">{{#str}}simopen, report_workshopreviews{{/str}}</button>
+    </form>
+    {{/action}}
+    {{#url}}
+    <form id="wr-sim-form" method="post" action="{{url}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="level" value="{{level}}">
+        <div class="wr-filters">
+            <label>{{#str}}simscenario, report_workshopreviews{{/str}}
+                <select name="mode">
+                    {{#modes}}
+                    <option value="{{key}}" data-prompt="{{prompt}}" data-hint="{{hint}}" {{#selected}}selected{{/selected}}>{{label}}</option>
+                    {{/modes}}
+                </select>
+            </label>
+            <label class="wr-sim-input"><span>{{#str}}simvalue, report_workshopreviews{{/str}}</span>
+                <input type="text" inputmode="decimal" name="value" maxlength="18" value="{{value}}" autocomplete="off">
+            </label>
+            <button type="submit" class="wr-primary">{{#str}}simrun, report_workshopreviews{{/str}}</button>
+            <a class="wr-clear" href="{{url}}">{{#str}}simreset, report_workshopreviews{{/str}}</a>
+        </div>
+        <p id="wr-sim-hint" aria-live="polite">{{#results}}{{appliedhint}}{{/results}}</p>
+    </form>
+    {{/url}}
+    {{#error}}<p role="alert" class="wr-mod-error">{{error}}</p>{{/error}}
+    {{#results}}
+    <div class="wr-line wr-sim-heading">
+        <h3>{{name}} · {{mode}}</h3>
+        <a href="{{compare}}">{{#str}}simback, report_workshopreviews{{/str}}</a>
+    </div>
+    <dl class="wr-sim-summary">
+        {{#haspaper}}
+        <div>
+            <dt>{{#str}}modreview, report_workshopreviews{{/str}}</dt>
+            <dd>{{given}} <span>/ {{papermax}}</span></dd>
+            {{#changed}}<dd>{{#str}}simcounts, report_workshopreviews{{/str}} <b>{{applied}}</b></dd>{{/changed}}
+        </div>
+        <div>
+            <dt>{{#str}}simwork, report_workshopreviews{{/str}}</dt>
+            <dd>{{#paperchange}}<span>{{prior}} → </span>{{/paperchange}}{{paper}} <span>/ {{papermax}}</span></dd>
+            <dd>{{source}}</dd>
+            {{#paperoverride}}<dd>{{#str}}simweighted, report_workshopreviews{{/str}} · {{paperraw}}</dd>{{/paperoverride}}
+        </div>
+        {{/haspaper}}
+        <div>
+            <dt>{{#str}}simreviewweight, report_workshopreviews{{/str}}</dt>
+            <dd>{{#weightchange}}<span>{{weight}} → </span>{{/weightchange}}{{appliedweight}}</dd>
+        </div>
+        <div>
+            <dt>{{#str}}simfinal, report_workshopreviews{{/str}}</dt>
+            <dd>
+                {{#levels}}
+                <b data-mean="{{factor}}" {{^selected}}hidden{{/selected}}>
+                    {{#previous}}<span>{{previous}} → </span>{{/previous}}{{mean}} <span>/ {{max}} · {{label}}</span>
+                </b>
+                {{/levels}}
+            </dd>
+            {{^partial}}<dd>{{#str}}simsavedmean, report_workshopreviews{{/str}} · {{saved}}</dd>{{/partial}}
+            <dd>{{#str}}simsavedauto, report_workshopreviews{{/str}} · {{savedauto}}{{#savedfixed}}<br>{{#str}}simsavedfixed, report_workshopreviews{{/str}} · {{savedfixed}}{{/savedfixed}}</dd>
+        </div>
+    </dl>
+    {{#partial}}<p class="wr-sim-notice">{{#str}}simpartial, report_workshopreviews{{/str}}</p>{{/partial}}
+    <h3>{{#str}}simlevels, report_workshopreviews{{/str}} <span class="wr-sim-scale">· {{#str}}simoutof, report_workshopreviews{{/str}} {{max}}</span></h3>
+    <p>{{#str}}simlevelhelp, report_workshopreviews{{/str}}</p>
+    <table class="wr-sim-table wr-sim-levels">
+        <caption class="visually-hidden">{{#str}}simlevels, report_workshopreviews{{/str}}</caption>
+        <thead><tr>
+            <th scope="col">{{#str}}simrigor, report_workshopreviews{{/str}}</th>
+            <th scope="col">{{#str}}simauto, report_workshopreviews{{/str}}</th>
+            <th scope="col">{{#str}}simeffective, report_workshopreviews{{/str}}</th>
+            <th scope="col">{{#str}}simfinal, report_workshopreviews{{/str}}</th>
+        </tr></thead>
+        <tbody>
+        {{#levels}}
+        <tr {{#selected}}class="is-selected"{{/selected}}>
+            <th scope="row">
+                <button type="submit" name="detail" form="wr-sim-form" value="{{factor}}" aria-pressed="{{#selected}}true{{/selected}}{{^selected}}false{{/selected}}" aria-controls="wr-level-{{factor}}">
+                    {{label}}{{#setting}}<small>{{setting}}</small>{{/setting}}
+                </button>
+            </th>
+            <td><div class="wr-sim-bar">{{#hasauto}}<progress aria-hidden="true" max="100" value="{{bar}}"></progress>{{/hasauto}}{{auto}}</div></td>
+            <td>{{effective}}{{#fixed}}<small>{{#str}}simfixed, report_workshopreviews{{/str}}</small>{{/fixed}}</td>
+            <td><strong>{{mean}}</strong>{{#previous}}<small>{{#str}}simprior, report_workshopreviews{{/str}} {{previous}}</small>{{/previous}}</td>
+        </tr>
+        {{/levels}}
+        </tbody>
+    </table>
+    <div aria-live="polite" class="visually-hidden" id="wr-sim-status"></div>
+    {{#levels}}{{> report_workshopreviews/simulator_detail }}{{/levels}}
+    {{/results}}
+</section>

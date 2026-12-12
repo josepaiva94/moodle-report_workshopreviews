@@ -1,0 +1,36 @@
+{{! SPDX-FileCopyrightText: 2026 José Carlos Paiva
+    SPDX-License-Identifier: MIT OR GPL-3.0-or-later }}
+<div data-wr-responses data-confirm="{{#str}}keepedits, report_workshopreviews{{/str}}">
+<h3>{{#str}}replyfrom, report_workshopreviews{{/str}}</h3>
+<p>{{#str}}replyhelp, report_workshopreviews{{/str}}</p>
+{{#reviews}}
+<details class="wr-block">
+    <summary>{{name}} · {{#str}}reply, report_workshopreviews{{/str}}{{#version}}<span class="wr-saved">{{#str}}savedtag, report_workshopreviews{{/str}}</span>{{/version}}</summary>
+    <form method="post" action="{{action}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="aid" value="{{aid}}">
+        <input type="hidden" name="revision" value="{{version}}">
+        <label>{{#str}}useful, report_workshopreviews{{/str}}
+            <select name="rating" required>
+                <option value="">{{#str}}choosedots{{/str}}</option>
+                {{#ratings}}<option value="{{value}}" {{#selected}}selected{{/selected}}>{{text}}</option>{{/ratings}}
+            </select>
+        </label>
+        <label>{{#str}}reply, report_workshopreviews{{/str}}<textarea rows="4" name="body" required>{{body}}</textarea></label>
+        <button type="submit" class="wr-primary">{{#str}}save, report_workshopreviews{{/str}}</button>
+    </form>
+</details>
+{{/reviews}}
+<details class="wr-block">
+    <summary>{{#str}}revision, report_workshopreviews{{/str}}{{#revision}}<span class="wr-saved">{{#str}}savedtag, report_workshopreviews{{/str}}</span>{{/revision}}</summary>
+    <p>{{#str}}revisionhelp, report_workshopreviews{{/str}}</p>
+    <form method="post" action="{{action}}">
+        <input type="hidden" name="sesskey" value="{{sesskey}}">
+        <input type="hidden" name="aid" value="0">
+        <input type="hidden" name="revision" value="{{revision}}">
+        <label>{{#str}}revisedtext, report_workshopreviews{{/str}}<textarea rows="10" name="body" required>{{text}}</textarea></label>
+        <label>{{#str}}changes, report_workshopreviews{{/str}}<textarea rows="4" name="changes" required>{{changes}}</textarea></label>
+        <button type="submit" class="wr-primary">{{#str}}save, report_workshopreviews{{/str}}</button>
+    </form>
+</details>
+</div>

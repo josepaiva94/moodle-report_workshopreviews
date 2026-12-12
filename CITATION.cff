@@ -1,0 +1,13 @@
+cff-version: 1.2.0
+message: "Please cite this plugin when using it in published work."
+title: "Class peer reviews for Moodle Workshop"
+type: software
+authors:
+  - family-names: Paiva
+    given-names: José Carlos
+    website: "https://github.com/josepaiva94"
+version: "2.2.1"
+repository-code: "https://github.com/josepaiva94/moodle-report_workshopreviews"
+url: "https://josepaiva94.github.io/moodle-report_workshopreviews/"
+license: [MIT, GPL-3.0-or-later]
+license-url: "https://github.com/josepaiva94/moodle-report_workshopreviews/blob/main/NOTICE.md"
