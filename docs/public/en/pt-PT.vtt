@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.000 --> 00:00:05.683
+Na visão geral, as três revisões estão concluídas. Abra Comparar.
+
+00:00:05.733 --> 00:00:10.150
+O trabalho da Ana recebeu 16, 17 e 5. A média é 12,67.
+
+00:00:10.200 --> 00:00:16.150 line:5%
+Em Clareza, o Diogo deu zero. Abra a explicação da nota do revisor.
+
+00:00:16.200 --> 00:00:20.883
+O simulador compara cinco níveis de exigência.
+
+00:00:20.933 --> 00:00:25.017
+Em Rigorosa, o Diogo recebe 4,50 em 20.
+
+00:00:25.067 --> 00:00:30.883
+Em Justa, perde 0,30 em Fundamentação e 9 em Clareza. Fica com 10,70.
+
+00:00:30.933 --> 00:00:35.750 line:5%
+Abra a fórmula para perceber o desconto de cada critério.
+
+00:00:35.800 --> 00:00:40.083
+Experimente fixar a qualidade desta revisão em 14.
+
+00:00:40.133 --> 00:00:46.017
+O Diogo fica com 14 em todos os níveis. A Ana mantém 12,67.
+
+00:00:46.067 --> 00:00:49.883
+Teste agora o peso zero.
+
+00:00:49.933 --> 00:00:55.817
+A Ana passa para 16,50. Neste exemplo, a nota do Diogo desce para zero.
+
+00:00:55.867 --> 00:01:00.617
+Regresse a Comparar para moderar a revisão do Diogo.
+
+00:01:00.667 --> 00:01:05.217
+O comentário elogia a clareza. Altere a pontuação desse critério para 20.
+
+00:01:05.267 --> 00:01:10.617 line:5%
+Justifique a decisão e pré-visualize o impacto.
+
+00:01:10.667 --> 00:01:16.417
+A nota do trabalho passaria para 16. A alteração ainda não foi guardada.
+
+00:01:16.467 --> 00:01:20.083
+Abra Exportar para escolher o formato e os dados.
+
+00:01:20.133 --> 00:01:24.550 line:5%
+A pseudonimização troca os nomes por códigos e omite comentários.

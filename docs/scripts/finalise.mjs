@@ -16,7 +16,18 @@ for (const locale of ['', 'en/']) {
     const file = dist + '/' + locale + (slug || 'index') + '.html'
     const html = readFileSync(file, 'utf8')
     if (!html.includes(guide.base + 'downloads/' + guide.zip)) throw Error('Download missing on ' + file)
-    for (const [, href] of html.matchAll(/(?:href|src)="(\/[^"]*)"/g)) {
+    if (slug === 'demo') {
+      // The player, poster, caption tracks and downloads must all use this recording.
+      const base = guide.base + locale
+      const assets = [
+        ['poster', 'poster.jpg'], ['src', 'demo.mp4'], ['src', 'en.vtt'], ['src', 'pt-PT.vtt'],
+        ['href', 'demo.mp4'], ['href', locale ? 'en.vtt' : 'pt-PT.vtt']
+      ]
+      for (const [attr, asset] of assets) {
+        if (!html.includes(`${attr}="${base}${asset}"`)) throw Error(file + ' is missing ' + base + asset)
+      }
+    }
+    for (const [, href] of html.matchAll(/(?:href|src|poster)="(\/[^"]*)"/g)) {
       if (href.startsWith('//')) continue
       if (!href.startsWith(guide.base)) throw Error('Outside the project path: ' + href)
       let path = decodeURI(href.slice(guide.base.length).split(/[?#]/)[0])

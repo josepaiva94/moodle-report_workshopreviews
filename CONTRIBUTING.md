@@ -33,7 +33,9 @@ npm --prefix docs run build
 npm --prefix docs run preview
 ```
 
-Keep matching paths in `docs/` and `docs/en/` so that language switching preserves the article. Guide examples must use fictitious data. The separate video shows a fictitious Moodle activity. Keep both WebVTT tracks and the transcript synchronised with the MP4.
+Keep matching paths in `docs/` and `docs/en/` so that language switching preserves the article. Guide examples must use fictitious data. Record the same exercise in both Moodle interface languages. Keep the Portuguese recording in `docs/public/` and the English recording in `docs/public/en/`. Each has its own `demo.mp4`, `poster.jpg`, `en.vtt` and `pt-PT.vtt`.
+
+In `docs/.vitepress/theme/film.json`, both recordings share chapter titles and transcripts. Use `duration` and `t` for the Portuguese recording and `durationEn` and `tEn` for the English recording, in seconds. Check both caption tracks against the corresponding recording after every edit.
 
 Run `sh scripts/package.sh /path/to/output` to package **the committed HEAD** as a Moodle ZIP. It contains a single `workshopreviews/` root and excludes repository and site tooling through `.gitattributes`. Run the site build after committing plugin changes so the download matches the version. Keep `version.php`, the READMEs, citation and site metadata in sync. GitHub Actions validates both locales, packages the plugin and publishes the site on a push to `main`.
 
