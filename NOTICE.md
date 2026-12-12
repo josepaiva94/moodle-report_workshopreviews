@@ -11,3 +11,7 @@ The report is distributed for use with Moodle under GPL-3.0-or-later. The altern
 Original guides, example data, demonstration code, site theme and project tooling are available under MIT. Third-party dependencies retain their respective licences. The guides use Manrope and Source Sans 3 under the SIL Open Font License. Font licences accompany the site. Moodle is a trademark of Moodle Pty Ltd. This is an independent plugin.
 
 [Plugin licence guidance from Moodle](https://moodledev.io/general/community/plugincontribution/checklist) · [MIT](https://opensource.org/license/mit)
+
+## Video walkthrough
+
+The video and its poster were captured in a Moodle 5.2.6 training installation using fictional data. Original training material and captions © 2026 José Carlos Paiva. Moodle and any third-party interface elements shown retain their respective rights.

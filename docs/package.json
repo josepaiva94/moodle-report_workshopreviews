@@ -1,0 +1,21 @@
+{
+  "name": "report-workshopreviews-guides",
+  "description": "Bilingual guides for report_workshopreviews",
+  "version": "2.2.1",
+  "author": "José Carlos Paiva",
+  "private": true,
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vitepress dev",
+    "build": "vitepress build && node scripts/finalise.mjs",
+    "preview": "vitepress preview",
+    "test": "node --test tests/*.test.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/manrope": "5.3.2",
+    "@fontsource-variable/source-sans-3": "5.3.2",
+    "vitepress": "1.6.4",
+    "vue": "3.5.47"
+  }
+}

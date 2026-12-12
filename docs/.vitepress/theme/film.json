@@ -1,0 +1,110 @@
+{
+  "duration": 84.734,
+  "chapters": [
+    {
+      "t": 0,
+      "pt": "Na visão geral, as três revisões estão concluídas. Abra Comparar.",
+      "en": "All three assessments are complete. Open Compare.",
+      "chapter": [
+        "Acompanhar a turma",
+        "Track the class"
+      ]
+    },
+    {
+      "t": 5.6,
+      "pt": "O trabalho da Ana recebeu 16, 17 e 5. A média é 12,67.",
+      "en": "Ana received 16, 17 and 5. The mean is 12.67."
+    },
+    {
+      "t": 10.05,
+      "pt": "Em Clareza, o Diogo deu zero. Abra a explicação da nota do revisor.",
+      "en": "Diogo gave zero for Clarity. Open the reviewer grade breakdown."
+    },
+    {
+      "t": 15.99,
+      "pt": "O simulador compara cinco níveis de exigência.",
+      "en": "The simulator compares five levels of strictness.",
+      "chapter": [
+        "Comparar os níveis",
+        "Compare levels"
+      ]
+    },
+    {
+      "t": 20.76,
+      "pt": "Em Rigorosa, o Diogo recebe 4,50 em 20.",
+      "en": "At Strict, Diogo receives 4.50 out of 20."
+    },
+    {
+      "t": 24.85,
+      "pt": "Em Justa, perde 0,30 em Fundamentação e 9 em Clareza. Fica com 10,70.",
+      "en": "At Fair, Diogo loses 0.30 for Evidence and 9 for Clarity. He receives 10.70."
+    },
+    {
+      "t": 30.71,
+      "pt": "Abra a fórmula para perceber o desconto de cada critério.",
+      "en": "Expand the formula to see the deduction for each criterion."
+    },
+    {
+      "t": 35.6,
+      "pt": "Experimente fixar a qualidade desta revisão em 14.",
+      "en": "Try setting the assessment grade to 14.",
+      "chapter": [
+        "Simular uma substituição",
+        "Simulate an override"
+      ]
+    },
+    {
+      "t": 39.91,
+      "pt": "O Diogo fica com 14 em todos os níveis. A Ana mantém 12,67.",
+      "en": "Diogo now receives 14 at every level. Ana keeps 12.67."
+    },
+    {
+      "t": 45.91,
+      "pt": "Teste agora o peso zero.",
+      "en": "Now try a weight of zero."
+    },
+    {
+      "t": 49.7,
+      "pt": "A Ana passa para 16,50. Neste exemplo, a nota do Diogo desce para zero.",
+      "en": "Ana’s grade rises to 16.50. Here, Diogo’s grade falls to zero."
+    },
+    {
+      "t": 55.65,
+      "pt": "Regresse a Comparar para moderar a revisão do Diogo.",
+      "en": "Return to Compare to moderate Diogo’s review.",
+      "chapter": [
+        "Pré-visualizar a correção",
+        "Preview the correction"
+      ]
+    },
+    {
+      "t": 60.38,
+      "pt": "O comentário elogia a clareza. Altere a pontuação desse critério para 20.",
+      "en": "His comment praises the clarity. Change that criterion to 20."
+    },
+    {
+      "t": 65.04,
+      "pt": "Justifique a decisão e pré-visualize o impacto.",
+      "en": "Explain the decision and preview its impact."
+    },
+    {
+      "t": 70.78,
+      "pt": "A nota do trabalho passaria para 16. A alteração ainda não foi guardada.",
+      "en": "The submission would rise to 16. The change has not been saved."
+    },
+    {
+      "t": 76.54,
+      "pt": "Abra Exportar para escolher o formato e os dados.",
+      "en": "Open Export to choose a format and layout.",
+      "chapter": [
+        "Exportar revisões",
+        "Export reviews"
+      ]
+    },
+    {
+      "t": 80.67,
+      "pt": "A pseudonimização troca os nomes por códigos e omite comentários.",
+      "en": "Pseudonymisation replaces names with codes and omits comments."
+    }
+  ]
+}
