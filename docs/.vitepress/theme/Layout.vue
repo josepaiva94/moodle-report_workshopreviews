@@ -24,7 +24,7 @@ const en = computed(() => lang.value.startsWith('en'))
     </template>
     <template #doc-footer-before>
       <div class="guide-credits">
-        <span>{{ en ? 'By' : 'Por' }} <a href="https://github.com/josepaiva94">José Carlos Paiva</a></span>
+        <span>{{ en ? 'By' : 'Por' }} <a href="https://jcpaiva.dev/">José Carlos Paiva</a></span>
         <a :href="guide.repo + '/blob/main/NOTICE.md'">{{ en ? 'Licensing' : 'Licenças' }}</a>
         <a :href="guide.repo + '/issues'">{{ en ? 'Report an issue' : 'Comunicar um problema' }}</a>
       </div>
