@@ -15,8 +15,8 @@ for (const locale of ['', 'en/']) {
   for (const [slug] of guide.groups.flatMap(group => group.items)) {
     const file = dist + '/' + locale + (slug || 'index') + '.html'
     const html = readFileSync(file, 'utf8')
-    if (!html.includes('<a href="https://jcpaiva.dev/">José Carlos Paiva</a>')) {
-      throw Error('Author link missing on ' + file)
+    if (!html.includes('<a href="https://jcpaiva.dev/" target="_blank" rel="noopener noreferrer">José Carlos Paiva</a>')) {
+      throw Error('Author link missing or not set to open in a new tab on ' + file)
     }
     if (!html.includes(guide.base + 'downloads/' + guide.zip)) throw Error('Download missing on ' + file)
     if (slug === 'demo') {
